@@ -1,0 +1,21 @@
+# 使用 Puppeteer v21 的官方基礎映像檔
+FROM ghcr.io/puppeteer/puppeteer:21.11.0
+
+# Puppeteer 映像檔預設使用 pptruser，我們繼續使用它
+USER pptruser
+
+# 設定工作目錄
+WORKDIR /home/pptruser
+
+# 複製 package.json 和 package-lock.json
+COPY --chown=pptruser:pptruser package*.json ./
+
+# 安裝專案依賴
+RUN npm ci
+
+# 複製所有專案檔案
+COPY --chown=pptruser:pptruser . .
+
+# 設定預設啟動指令 (為 API Service 使用)
+CMD ["npm", "start"]
+
